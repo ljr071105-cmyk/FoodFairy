@@ -1,0 +1,189 @@
+/* --- GLOBAL & RESET --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+    background: linear-gradient(to top, #fff1eb 0%, #ace0f9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: #444;
+}
+
+/* --- TRANSITIONS --- */
+.screen {
+    position: absolute;
+    width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; visibility: hidden;
+    transition: all 0.4s ease;
+    transform: translateY(20px);
+}
+.screen.active-screen {
+    opacity: 1; visibility: visible; transform: translateY(0); z-index: 10;
+}
+
+/* --- MAIN CARD --- */
+.glass-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    width: 380px; max-width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* --- HERO SECTION --- */
+.hero-section { margin-bottom: 2rem; }
+.floating-emojis { font-size: 2.5rem; margin-bottom: 0.8rem; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+h1 {
+    font-size: 2rem; font-weight: 800;
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+    background-clip: text; -webkit-background-clip: text; color: transparent;
+    margin-bottom: 5px;
+}
+h1 { color: #ff8a80; } /* Fallback */
+.subtitle { color: #999; font-size: 0.95rem; }
+
+/* --- FILTERS --- */
+.control-panel {
+    background: #fcfcfc;
+    border: 1px solid #f0f0f0;
+    border-radius: 16px;
+    padding: 1.5rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.panel-label {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;
+    color: #bbb; margin-bottom: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+
+.filter-grid { display: flex; flex-direction: column; gap: 12px; }
+
+.select-box {
+    display: flex; align-items: center;
+    background: white;
+    padding: 0 15px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    height: 50px;
+    transition: 0.2s;
+    position: relative;
+}
+.select-box:hover { border-color: #ffd1d1; }
+.select-box .icon { font-size: 1.2rem; margin-right: 12px; }
+.select-box .chevron { font-size: 0.7rem; color: #ccc; pointer-events: none; }
+
+select {
+    flex: 1; border: none; background: transparent;
+    font-size: 0.95rem; color: #555; outline: none; 
+    appearance: none; height: 100%;
+}
+
+/* --- BUTTONS --- */
+.button-group { display: flex; flex-direction: column; gap: 12px; }
+
+.btn-uni {
+    width: 100%;
+    padding: 16px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    color: white;
+}
+.btn-uni:hover { transform: translateY(-3px); }
+
+.btn-pink {
+    background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%);
+    box-shadow: 0 8px 20px rgba(255, 154, 158, 0.4);
+}
+.btn-purple {
+    background: linear-gradient(45deg, #a18cd1 0%, #fbc2eb 100%);
+    box-shadow: 0 8px 20px rgba(161, 140, 209, 0.4);
+}
+.btn-dark { background: #333; }
+
+/* --- GAME CARD --- */
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.nav-back { background: #f5f5f5; border: none; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; color: #666; transition: 0.2s; }
+.nav-back:hover { background: #e0e0e0; color: #333; }
+.logo-small { font-weight: 700; color: #ff9a9e; }
+
+.image-wrapper { position: relative; width: 100%; height: 240px; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+.image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.floating-actions { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; gap: 8px; }
+.action-circle { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.95); border: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15); transition: 0.2s; color: #aaa; }
+.action-circle svg { width: 22px; height: 22px; }
+.action-circle:hover { transform: scale(1.1); color: #555; }
+.action-circle.liked { color: #ff4757; fill: #ff4757; }
+.action-circle.saved { color: #2ed573; fill: #2ed573; }
+
+.info-content h2 { margin-bottom: 8px; color: #333; font-size: 1.6rem; }
+.tags-container { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.pill { padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+.pill-blue { background: #e3f2fd; color: #1565c0; }
+.pill-purple { background: #f3e5f5; color: #7b1fa2; }
+.pill-indigo { background: #e8eaf6; color: #3949ab; }
+.calories-text { color: #aaa; font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+/* --- COLLECTION --- */
+.collection-card { width: 420px; }
+.tabs-container { display: flex; background: #f5f5f5; padding: 5px; border-radius: 12px; margin-bottom: 1rem; }
+.tab { flex: 1; border: none; padding: 10px; border-radius: 8px; background: transparent; color: #888; font-weight: 600; transition: 0.2s; }
+.tab.active { background: white; color: #333; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.list-area { max-height: 400px; overflow-y: auto; padding-right: 5px; }
+.mini-item { display: flex; align-items: center; background: white; padding: 10px; border-radius: 12px; margin-bottom: 10px; border: 1px solid #f0f0f0; }
+.mini-thumb { width: 50px; height: 50px; border-radius: 10px; object-fit: cover; margin-right: 12px; }
+.mini-data h4 { font-size: 0.95rem; }
+.mini-data p { font-size: 0.75rem; color: #888; }
+.btn-delete { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; border: none; background: #ffebee; color: #ef5350; }
+
+/* --- FAIRY DUST ANIMATION --- */
+.fairy-dust {
+    position: fixed;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    animation: fade-drop 1s forwards;
+    filter: blur(2px); 
+    box-shadow: 0 0 15px currentColor; 
+}
+
+@keyframes fade-drop {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, 20px) scale(0); }
+}
+
+/* =========================================
+   GLOBAL MAGIC CURSOR 🪄
+   ========================================= */
+/* Apply Wand to the WHOLE app */
+body {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewport="0 0 32 32" style="fill:black;font-size:24px;"><text y="28">🪄</text></svg>') 0 28, auto;
+}
+
+/* Force everything to use Wand (No Hand Pointer) */
+button, 
+select, 
+a, 
+.select-box, 
+.action-circle, 
+.tab, 
+.btn-uni,
+.nav-back,
+.mini-item button {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewport="0 0 32 32" style="fill:black;font-size:24px;"><text y="28">🪄</text></svg>') 0 28, auto !important;
+}

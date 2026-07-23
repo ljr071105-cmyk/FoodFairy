@@ -7,6 +7,8 @@
 
 FoodFairy is a playful, healing-style web app that picks a meal for you based on your mood, MBTI personality type, and zodiac sign. No sign-up, no backend — just open it and spin.
 
+> **Status:** this is an early demo — a small hand-picked, rule-based food database (16 dishes) driving the filtering and recommendation logic. An AI-powered recommendation model is planned for a future version.
+
 ## Screenshots
 
 | Home | Result | MBTI filter |

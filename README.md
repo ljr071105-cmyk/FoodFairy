@@ -13,7 +13,7 @@ FoodFairy is a playful, healing-style web app that picks a meal for you based on
 
 | Home | Result | MBTI filter |
 |---|---|---|
-| <img src="docs/screenshots/home-screen.png" width="260"> | <img src="docs/screenshots/result-card.png" width="260"> | <img src="docs/screenshots/mbti-filter.jpg" width="260"> |
+| <img src="docs/screenshots/home-screen.png" width="260"> | <img src="docs/screenshots/result-card.png" width="260"> | <img src="docs/screenshots/mbti-filter.png" width="260"> |
 
 ## Features
 
